@@ -1,0 +1,6 @@
+{
+  "name": "Dorve POS",
+  "description": "A modern, elegant, and fast Point-of-Sale system for mobile repairs, PPOB transactions, sales, and multi-branch management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

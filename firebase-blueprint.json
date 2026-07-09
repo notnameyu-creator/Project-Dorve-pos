@@ -1,0 +1,317 @@
+{
+  "entities": {
+    "Branch": {
+      "title": "Branch",
+      "description": "Branch office of Dorve POS",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the branch"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the branch"
+        },
+        "address": {
+          "type": "string",
+          "description": "Address of the branch"
+        }
+      },
+      "required": ["id", "name", "address"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Staff member or system user",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["Super Admin", "Owner", "Admin", "Kepala Cabang", "Kasir", "Teknisi"]
+        },
+        "pin": {
+          "type": "string"
+        },
+        "branchId": {
+          "type": "string"
+        }
+      },
+      "required": ["id", "name", "username", "role", "pin", "branchId"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Inventory product item",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "barcode": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "costPrice": {
+          "type": "number"
+        },
+        "sellPrice": {
+          "type": "number"
+        },
+        "stock": {
+          "type": "number"
+        },
+        "branchId": {
+          "type": "string"
+        }
+      },
+      "required": ["id", "barcode", "name", "category", "costPrice", "sellPrice", "stock", "branchId"]
+    },
+    "ServiceJob": {
+      "title": "ServiceJob",
+      "description": "Repair service job for a device",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "serviceNumber": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerWA": { "type": "string" },
+        "deviceBrand": { "type": "string" },
+        "deviceType": { "type": "string" },
+        "imei": { "type": "string" },
+        "complaint": { "type": "string" },
+        "physicalCondition": { "type": "string" },
+        "costEstimate": { "type": "number" },
+        "technicianId": { "type": "string" },
+        "technicianName": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["Masuk", "Proses", "Menunggu Sparepart", "Selesai", "Diambil"]
+        },
+        "history": {
+          "type": "array"
+        },
+        "photoBefore": { "type": "string" },
+        "photoAfter": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "branchId": { "type": "string" }
+      },
+      "required": [
+        "id", "serviceNumber", "customerName", "customerWA", "deviceBrand", "deviceType", "imei", "complaint",
+        "physicalCondition", "costEstimate", "technicianId", "technicianName", "status", "history", "createdAt", "branchId"
+      ]
+    },
+    "SalesTxn": {
+      "title": "SalesTxn",
+      "description": "Sales transaction entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "txnNumber": { "type": "string" },
+        "items": { "type": "array" },
+        "totalAmount": { "type": "number" },
+        "totalCost": { "type": "number" },
+        "discount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["Cash", "Transfer", "E-Wallet"] },
+        "createdAt": { "type": "string" },
+        "cashierName": { "type": "string" },
+        "branchId": { "type": "string" }
+      },
+      "required": ["id", "txnNumber", "items", "totalAmount", "totalCost", "discount", "paymentMethod", "createdAt", "cashierName", "branchId"]
+    },
+    "PpobTxn": {
+      "title": "PpobTxn",
+      "description": "PPOB digital product transaction",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "txnNumber": { "type": "string" },
+        "customerName": { "type": "string" },
+        "targetNumber": { "type": "string" },
+        "type": { "type": "string" },
+        "provider": { "type": "string" },
+        "amount": { "type": "number" },
+        "adminFee": { "type": "number" },
+        "profit": { "type": "number" },
+        "appUsedId": { "type": "string" },
+        "status": { "type": "string", "enum": ["Sukses", "Gagal", "Pending"] },
+        "createdAt": { "type": "string" },
+        "cashierName": { "type": "string" },
+        "branchId": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "required": [
+        "id", "txnNumber", "customerName", "targetNumber", "type", "provider", "amount", "adminFee", "profit",
+        "appUsedId", "status", "createdAt", "cashierName", "branchId", "notes"
+      ]
+    },
+    "Cashflow": {
+      "title": "Cashflow",
+      "description": "Operational cashflow entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string", "enum": ["In", "Out"] },
+        "amount": { "type": "number" },
+        "category": { "type": "string" },
+        "notes": { "type": "string" },
+        "photoProof": { "type": "string" },
+        "approvedBy": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "branchId": { "type": "string" }
+      },
+      "required": ["id", "type", "amount", "category", "notes", "createdAt", "branchId"]
+    },
+    "KasLaciRecord": {
+      "title": "KasLaciRecord",
+      "description": "End-of-shift drawer cash check record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string" },
+        "cashierId": { "type": "string" },
+        "cashierName": { "type": "string" },
+        "expectedCash": { "type": "number" },
+        "actualCash": { "type": "number" },
+        "discrepancy": { "type": "number" },
+        "reason": { "type": "string" },
+        "denominations": { "type": "object" },
+        "createdAt": { "type": "string" },
+        "branchId": { "type": "string" }
+      },
+      "required": [
+        "id", "date", "cashierId", "cashierName", "expectedCash", "actualCash", "discrepancy", "reason",
+        "denominations", "createdAt", "branchId"
+      ]
+    },
+    "AppBalance": {
+      "title": "AppBalance",
+      "description": "Digital financial balance of integration apps",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "balance": { "type": "number" },
+        "initialBalance": { "type": "number" },
+        "lastReconciled": { "type": "string" },
+        "branchId": { "type": "string" }
+      },
+      "required": ["id", "name", "balance", "initialBalance", "lastReconciled", "branchId"]
+    },
+    "AppMutation": {
+      "title": "AppMutation",
+      "description": "Digital balance mutations from PPOB or reconciliation",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "appId": { "type": "string" },
+        "appName": { "type": "string" },
+        "type": { "type": "string", "enum": ["In", "Out", "Adjustment"] },
+        "amount": { "type": "number" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "branchId": { "type": "string" }
+      },
+      "required": ["id", "appId", "appName", "type", "amount", "description", "createdAt", "branchId"]
+    },
+    "ReconciliationDay": {
+      "title": "ReconciliationDay",
+      "description": "Daily end-to-end reconciliation report",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string" },
+        "totalTxns": { "type": "number" },
+        "expectedCash": { "type": "number" },
+        "actualCash": { "type": "number" },
+        "cashDiscrepancy": { "type": "number" },
+        "appDiscrepancies": { "type": "array" },
+        "notes": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "branchId": { "type": "string" }
+      },
+      "required": [
+        "id", "date", "totalTxns", "expectedCash", "actualCash", "cashDiscrepancy", "appDiscrepancies",
+        "notes", "createdBy", "createdAt", "branchId"
+      ]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "In-app warning and status notification",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string", "enum": ["warning", "info", "success", "danger"] },
+        "createdAt": { "type": "string" },
+        "read": { "type": "boolean" },
+        "branchId": { "type": "string" }
+      },
+      "required": ["id", "title", "message", "type", "createdAt", "read", "branchId"]
+    }
+  },
+  "firestore": {
+    "branches/{branchId}": {
+      "schema": "Branch",
+      "description": "Collection of business branch offices"
+    },
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Registered system users"
+    },
+    "products/{productId}": {
+      "schema": "Product",
+      "description": "Branch-specific products"
+    },
+    "services/{serviceId}": {
+      "schema": "ServiceJob",
+      "description": "Device repair and service jobs"
+    },
+    "sales/{salesId}": {
+      "schema": "SalesTxn",
+      "description": "POS sales transactions"
+    },
+    "ppob/{ppobId}": {
+      "schema": "PpobTxn",
+      "description": "PPOB digital transactions"
+    },
+    "cashflow/{cashflowId}": {
+      "schema": "Cashflow",
+      "description": "Cash flow tracking transactions"
+    },
+    "kas_laci/{recordId}": {
+      "schema": "KasLaciRecord",
+      "description": "End-of-shift cash checks"
+    },
+    "app_balances/{balanceId}": {
+      "schema": "AppBalance",
+      "description": "External integration app balances"
+    },
+    "app_mutations/{mutationId}": {
+      "schema": "AppMutation",
+      "description": "Integration app balance changes"
+    },
+    "reconciliations/{reconciliationId}": {
+      "schema": "ReconciliationDay",
+      "description": "Daily branch reconciliation reports"
+    },
+    "notifications/{notificationId}": {
+      "schema": "AppNotification",
+      "description": "System-generated alerts"
+    }
+  }
+}
